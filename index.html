@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Water Sort 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="splashScreen" class="splash">
+    <div class="logo">WATER SORT PUZZLE</div>
+</div>
+
+<div id="mapScreen">
+    <h1>Water Sort</h1>
+    <div class="menu-buttons">
+        <button onclick="openShop()">🛍️ Shop</button>
+        <span id="coinDisplay">Coins: 0</span>
+    </div>
+    <div id="levelMap"></div>
+</div>
+
+<div id="gameScreen" style="display:none;">
+    <div class="topbar">
+        <h2 id="levelLabel">Level 1</h2>
+        <span id="coinDisplayGame">Coins: 0</span>
+        <button onclick="watchAd()">Get Extra Tube</button>
+        <button onclick="openShop()">🛍️ Shop</button>
+    </div>
+
+    <div id="game"></div>
+
+    <div class="info">
+        <span id="moves"></span>
+        <span id="timer"></span>
+    </div>
+</div>
+
+<div id="stream"></div>
+
+<audio id="pourSound" src="sounds/pour.wav"></audio>
+<audio id="winSound" src="sounds/win.mp3"></audio>
+
+<div id="celebration" class="hidden">
+    <div class="celebration-box">
+        <h1>Level Complete!</h1>
+        <div id="coins">+50 Coins</div>
+        <button onclick="nextLevel()">Next Level</button>
+    </div>
+    <canvas id="confetti"></canvas>
+</div>
+
+<div id="shopModal" class="hidden">
+    <div class="shop-container">
+        <button class="close-shop" onclick="closeShop()">✕</button>
+        <h2>Tube Skins Shop</h2>
+        <div id="skinsList" class="skins-grid"></div>
+    </div>
+</div>
+
+<script src="levels.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
