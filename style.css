@@ -362,3 +362,15 @@ body{
   color:#FFD700;
   font-weight:bold;
 }
+
+/* mobile fixes */
+.topbar{flex-wrap:wrap;gap:8px;align-items:center;}
+.topbar h2{width:100%;margin:0;}
+.topbar button{background:#2193b0;color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;}
+#game{flex-wrap:wrap;gap:35px 12px;padding:0 8px;}
+.tube{width:48px;height:170px;flex:none;}
+.tube::after{width:32px;}
+.tube.selected{transform:translateY(-18px);}
+#levelMap{grid-template-columns:repeat(5,minmax(0,56px));gap:12px;}
+.levelNode{width:100%;height:auto;aspect-ratio:1;}
+.shop-container{width:80%;}

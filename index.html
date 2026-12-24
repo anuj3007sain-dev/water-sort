@@ -9,9 +9,6 @@
 
 <body>
 
-<div id="splashScreen" class="splash">
-    <div class="logo">WATER SORT PUZZLE</div>
-</div>
 
 <div id="mapScreen">
     <h1>Water Sort</h1>
@@ -26,7 +23,9 @@
     <div class="topbar">
         <h2 id="levelLabel">Level 1</h2>
         <span id="coinDisplayGame">Coins: 0</span>
-        <button onclick="watchAd()">Get Extra Tube</button>
+        <button onclick="backToMap()">⬅ Levels</button>
+        <button onclick="restartLevel()">↻ Restart</button>
+        <button onclick="addTube()">+ Tube</button>
         <button onclick="openShop()">🛍️ Shop</button>
     </div>
 
@@ -34,7 +33,6 @@
 
     <div class="info">
         <span id="moves"></span>
-        <span id="timer"></span>
     </div>
 </div>
 

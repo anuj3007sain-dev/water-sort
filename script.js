@@ -1,11 +1,11 @@
 let currentLevel = 0;
 let gameData;
 let selected = null;
-let paused=false;
 let moves=0;
-let timerInterval;
 let confettiInterval;
 let rewardUsed = false;
+let busy = false;
+let won = false;
 let unlockedLevel = 0;
 let playerCoins = 0;
 let equippedSkin = "classic";
@@ -65,14 +65,17 @@ const TUBE_SKINS = {
 
 function loadLevel(){
   gameData = JSON.parse(JSON.stringify(LEVELS[currentLevel]));
+  selected=null;
+  busy=false;
+  won=false;
   moves=0;
   rewardUsed=false;
   render();
-  setupTimer();
   document.getElementById("levelLabel").innerText="Level "+(currentLevel+1);
 }
 
 function render(){
+  if(!gameData) return;
   const game = document.getElementById("game");
   game.innerHTML="";
 
@@ -88,9 +91,7 @@ function render(){
       if(skin.boxShadow) div.style.boxShadow = skin.boxShadow;
     }
 
-    if(gameData.locked.includes(i)){
-      div.style.opacity="0.5";
-    }
+    if(i===selected) div.classList.add("selected");
 
     div.onclick=()=>tubeClick(i);
 
@@ -114,14 +115,16 @@ function render(){
 }
 
 function tubeClick(i){
-  if(paused) return;
-  if(gameData.locked.includes(i)) return;
+  if(busy || won) return;
 
   if(selected===null){
-    selected=i;
+    if(gameData.tubes[i].length) selected=i;
+    render();
   }else{
-    pour(selected,i);
+    const from=selected;
     selected=null;
+    render();
+    if(from!==i) pour(from,i);
   }
 }
 
@@ -136,6 +139,8 @@ function pour(from,to){
   if(!(b.length===0 || b[b.length-1]===color)) return;
   if(b.length>=4) return;
 
+  busy=true;
+  const level=gameData;
   const tubesDOM=document.querySelectorAll(".tube");
   const fromTube=tubesDOM[from];
   const toTube=tubesDOM[to];
@@ -167,8 +172,11 @@ function pour(from,to){
 
     setTimeout(()=>{
 
-      b.push(a.pop());
+      if(level!==gameData) return; // level was left or restarted
+      do{ b.push(a.pop()); }while(a.length && a[a.length-1]===color && b.length<4);
       moves++;
+      busy=false;
+      document.getElementById("pourSound").pause();
 
       stream.style.opacity=0;
 
@@ -188,33 +196,23 @@ function pour(from,to){
 
 function checkWin(){
   let win = gameData.tubes.every(t=>t.length===0 || (t.length===4 && t.every(c=>c===t[0])));
-  if(win){
+  if(win && !won){
+    won=true;
     showCelebration();
   }
 }
 
-function setupTimer(){
-  clearInterval(timerInterval);
-  if(gameData.timer){
-    let time=gameData.timer;
-    document.getElementById("timer").innerText="Time: "+time;
-    timerInterval=setInterval(()=>{
-      if(!paused){
-        time--;
-        document.getElementById("timer").innerText="Time: "+time;
-        if(time<=0) {
-           clearInterval(timerInterval);
-           alert("Time Up!");
-        }
-      }
-    },1000);
-  }else{
-    document.getElementById("timer").innerText="";
-  }
+function restartLevel(){
+  loadLevel();
 }
 
-function pauseGame(){ paused=true; }
-function resumeGame(){ paused=false; }
+function backToMap(){
+  gameData=null;
+  document.getElementById("gameScreen").style.display="none";
+  document.getElementById("mapScreen").style.display="block";
+  createLevelMap();
+}
+
 
 loadProgress();
 createLevelMap();
@@ -224,20 +222,20 @@ function showCelebration(){
   playWinSound();
   startConfetti();
   
-  // Award coins for completing level
-  playerCoins += 50;
+  // Coins only the first time a level is completed
+  const first = currentLevel >= unlockedLevel;
+  if(first){
+    playerCoins += 50;
+    unlockedLevel = currentLevel + 1;
+  }
+  document.getElementById("coins").innerText = first ? "+50 Coins" : "Already completed";
+  saveProgress();
   updateCoinDisplay();
 }
 
 function nextLevel(){
   clearInterval(confettiInterval);
   document.getElementById("celebration").classList.add("hidden");
-
-  if(currentLevel >= unlockedLevel){
-    unlockedLevel++;
-  }
-
-  saveProgress();
 
   document.getElementById("gameScreen").style.display="none";
   document.getElementById("mapScreen").style.display="block";
@@ -284,37 +282,17 @@ function startConfetti(){
   confettiInterval = setInterval(draw,20);
 }
 
-function watchAd(){
-
+function addTube(){
+  if(busy || won) return;
   if(rewardUsed){
-    alert("Reward already used in this level");
+    alert("Extra tube already used in this level");
     return;
   }
-
-  pauseGame();
-
-  // Fake ad simulation (3 sec)
-  alert("Ad is playing...");
-
-  setTimeout(()=>{
-    giveReward();
-    resumeGame();
-  },3000);
-}
-
-function giveReward(){
-
-  // Add one empty tube
   gameData.tubes.push([]);
   rewardUsed = true;
-
-  // Give 20 coins for using ad reward
-  playerCoins += 20;
-
   render();
-
-  alert("You got an extra empty tube + 20 Coins!");
 }
+
 
 function addLiquidBounce(tubeIndex){
 
