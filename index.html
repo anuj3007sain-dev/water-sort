@@ -16,6 +16,7 @@
         <button onclick="openShop()">🛍️ Shop</button>
         <span id="coinDisplay">Coins: 0</span>
     </div>
+    <button class="daily" onclick="startLevel(-1)">📅 Daily Puzzle (+100)</button>
     <div id="levelMap"></div>
 </div>
 
@@ -24,6 +25,7 @@
         <h2 id="levelLabel">Level 1</h2>
         <span id="coinDisplayGame">Coins: 0</span>
         <button onclick="backToMap()">⬅ Levels</button>
+        <button onclick="undo()">↶ Undo</button>
         <button onclick="restartLevel()">↻ Restart</button>
         <button onclick="addTube()">+ Tube</button>
         <button onclick="openShop()">🛍️ Shop</button>
