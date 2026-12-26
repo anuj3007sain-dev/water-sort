@@ -407,3 +407,16 @@ h1{font-size:46px;margin:18px 0 8px;}
 #coins{color:#ffd166;}
 .shop-container{background:#241c55;border-radius:28px;}
 .skin-card{background:rgba(255,255,255,0.08);}
+#mute{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:none;background:rgba(255,255,255,0.18);font-size:22px;z-index:500;}
+
+/* win animation */
+#celebration #confetti{top:0;left:0;z-index:0;}
+.celebration-box{position:relative;z-index:1;animation:boxIn .55s cubic-bezier(.2,1.6,.4,1);}
+.stars span{display:inline-block;font-size:52px;margin:0 4px;color:#ffd166;text-shadow:0 0 18px #ffb347;animation:starIn .6s cubic-bezier(.2,1.8,.4,1) both;}
+.stars span:nth-child(2){font-size:70px;animation-delay:.45s;}
+.stars span:nth-child(1){animation-delay:.25s;}
+.stars span:nth-child(3){animation-delay:.65s;}
+.celebration-box button{animation:pulse 1.2s ease-in-out 1s infinite;}
+@keyframes boxIn{from{transform:scale(.3);opacity:0;}}
+@keyframes starIn{from{transform:scale(0) rotate(-180deg);opacity:0;}}
+@keyframes pulse{50%{transform:scale(1.07);}}
