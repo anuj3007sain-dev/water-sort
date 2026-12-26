@@ -60,3 +60,14 @@ nextLevel = function(){
   toMap();
   if(next>0 && next<LEVELS.length) startLevel(next);
 };
+
+// One-line hint for new players on level 1
+const drawGame = render;
+render = function(){
+  drawGame();
+  if(gameData && currentLevel===0 && moves<3)
+    document.getElementById("moves").innerText = selected===null ? "Tap a tube to pick it up" : "Now tap a tube to pour into";
+  else if(gameData && currentLevel===0)
+    document.getElementById("moves").innerText = "Goal: one colour in each tube";
+};
+render();

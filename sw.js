@@ -1,5 +1,5 @@
-const CACHE="water-sort-v1";
-const FILES=["./","index.html","style.css","levels.js","script.js","sfx.js","anim.js","sounds/pour.wav","sounds/win.mp3"];
+const CACHE="water-sort-v4";
+const FILES=["./","index.html","style.css","levels.js","script.js","sfx.js","anim.js"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))); self.skipWaiting(); });
 // Network first, so updates show up; saved copy when offline
 self.addEventListener("fetch",e=>{

@@ -42,7 +42,7 @@ tubeClick = function(i){
   oldClick(i);
   if(first === null){ if(selected !== null) SFX.select(); }
   else if(history.length === before) SFX.drop();
-  else setTimeout(()=>{ if(gameData && fullTubes() > done) SFX.full(); }, 800);
+  else setTimeout(()=>{ if(gameData && fullTubes() > done) SFX.full(); }, 200);
 };
 
 const oldCelebrate = showCelebration;
@@ -65,3 +65,4 @@ mute.onclick = () => {
 };
 label();
 document.body.appendChild(mute);
+playWinSound = function(){};
