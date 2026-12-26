@@ -386,3 +386,24 @@ body{
 .tube.pouring{transform-origin:50% 0;z-index:50;}
 #stream{width:8px;border-radius:4px;opacity:0;}
 .daily{background:linear-gradient(90deg,#ff8008,#ffc837);color:#222;border:none;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:16px;}
+
+/* dusk theme */
+body{min-height:100vh;background:linear-gradient(180deg,#141238,#35246b 60%,#7a3f7d) fixed;font-family:Fredoka,"Trebuchet MS",sans-serif;}
+button{font-family:inherit;cursor:pointer;}
+button:active{transform:scale(0.95);}
+h1{font-size:46px;margin:18px 0 8px;}
+.menu-buttons button,.topbar button,.skin-button{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);border-radius:999px;color:#fff;font-weight:500;font-size:15px;}
+.menu-buttons button:hover,.skin-button:hover{background:rgba(255,255,255,0.25);}
+#coinDisplay,#coinDisplayGame{border:none;border-radius:999px;background:rgba(255,209,102,0.18);color:#ffd166;}
+.daily,.celebration-box button{background:#ffd166;color:#241a4d;border:none;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:700;box-shadow:0 8px 24px rgba(255,209,102,0.35);}
+.topbar{justify-content:center;}
+#levelLabel{font-size:30px;}
+.levelNode{background:linear-gradient(160deg,#63e0d6,#3a8fd0);font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,0.25);}
+.levelDone{background:linear-gradient(160deg,#ffe08a,#ffb347);color:#241a4d;}
+.levelLocked{background:rgba(255,255,255,0.15);opacity:0.6;box-shadow:none;}
+#game{margin:30px auto 0;max-width:560px;padding:28px 10px 18px;}
+#moves{color:#cfcaff;display:inline-block;margin:14px;}
+.celebration-box{background:#2b2160;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:28px;min-width:240px;}
+#coins{color:#ffd166;}
+.shop-container{background:#241c55;border-radius:28px;}
+.skin-card{background:rgba(255,255,255,0.08);}
